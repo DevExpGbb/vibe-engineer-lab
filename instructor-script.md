@@ -59,6 +59,7 @@ This hands-on lab guides participants from simple instruction files to fully orc
 
 **Communication:** Use subtle hand signals (✋ = need 2 min, 👍 = good to transition)
 
+```
 ┌──────────────────────────────────────────────────────────────────────────────────────────┐
 │                                                                                          │
 │                    🚀 AI NATIVE DEVELOPMENT LAB                                          │
@@ -78,10 +79,10 @@ This hands-on lab guides participants from simple instruction files to fully orc
 │       Reusable /commands                                                                 │
 │                                            CHOOSE YOUR TRACK:                            │
 │    🤖 .agent.md                            ─────────────────────                         │
-│       "Orchestration"                      📖 Documentation  OR  🧪 Testing               │
+│       "Orchestration"                      📖 Documentation  OR  🧪 Testing              │
 │       AI personas + handoffs                                                             │
 │                                                                                          │
-│    ⚡ SKILL.md                             THEN SCALE:                                   │
+│    ⚡ SKILL.md                             THEN SCALE:                                    │
 │       "Skills"                             ─────────────                                 │
 │       Agent-discovered bundles             🏗️ APM install                                │
 │                                                                                          │
@@ -89,10 +90,10 @@ This hands-on lab guides participants from simple instruction files to fully orc
 │                                                                                          │
 │    🔗 github.com/DevExpGbb/ai-native-dev-lab                                             │
 │                                                                                          │
-│    📚 Facilitator 1meppiel.github.io/awesome-ai-native/docs/concepts (PROSE Framework)          │
+│    📚 Facilitator 1meppiel.github.io/awesome-ai-native/docs/concepts (PROSE Framework)   │
 │                                                                                          │
 └──────────────────────────────────────────────────────────────────────────────────────────┘
-
+```
 ---
 
 ## 🕐 Minute-by-Minute Timeline
