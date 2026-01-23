@@ -15,5 +15,7 @@
         "*.instructions.md": "markdown",
         "*.prompt.md": "markdown",
         "*.agent.md": "markdown"
-    }
+    },
+    "python-envs.defaultEnvManager": "ms-python.python:system",
+    "python-envs.pythonProjects": []
 }

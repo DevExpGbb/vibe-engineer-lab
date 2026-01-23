@@ -1,4 +1,4 @@
-# 📋 Vibe Engineering Cheatsheet
+# 📋 AI Native Development Cheatsheet
 
 Quick reference for VS Code Copilot customization primitives.
 
@@ -11,6 +11,7 @@ Quick reference for VS Code Copilot customization primitives.
 | Instructions | `.github/instructions/` | `.instructions.md` |
 | Prompts | `.github/prompts/` | `.prompt.md` |
 | Agents | `.github/agents/` | `.agent.md` |
+| Skills | `.github/skills/` | `SKILL.md` |
 | Global Instructions | `.github/copilot-instructions.md` | (single file) |
 
 ---
@@ -93,6 +94,57 @@ handoffs:                 # Optional: Agent transitions
 
 ---
 
+## ⚡ Skills Frontmatter (SKILL.md)
+
+```yaml
+---
+name: My Skill                # Required: Skill name
+description: What it enables and when to use it  # Required: Agent discovers and uses based on this
+---
+```
+
+> **Key Difference**: Unlike prompts (explicit `/command`) or agents (manual selection), skills are **discovered autonomously** by the agent based on your intent.
+
+### Skill Folder Structure
+
+```
+my-skill/
+├── SKILL.md                 # Skill definition
+├── instructions/            # Related instructions
+├── prompts/                 # Related prompts
+├── scripts/                 # Deterministic scripts
+└── references/              # Reference documentation
+```
+
+---
+
+## 📦 APM Commands
+
+| Command | Purpose |
+|---------|---------|
+| `apm install <package>` | Install a skill or instruction package |
+| `apm compile` | Generate nested AGENTS.md files |
+| `apm compile --verbose` | Show what's being generated |
+| `apm list` | List installed packages |
+| `apm init` | Initialize apm.yml in current project |
+
+### Progressive Disclosure
+
+After `apm compile`, each folder gets context-appropriate instructions:
+
+```
+project/
+├── AGENTS.md           # Root-level instructions
+├── src/
+│   ├── AGENTS.md       # src-level (inherits root)
+│   ├── api/
+│   │   └── AGENTS.md   # API-specific
+│   └── database/
+│       └── AGENTS.md   # Database-specific
+```
+
+---
+
 ## 🔤 Variables (Prompt Files)
 
 | Variable | Description |
@@ -112,12 +164,14 @@ handoffs:                 # Optional: Agent transitions
 ## 🔗 References
 
 ### Link to Other Files
+
 ```markdown
 Follow [coding-standards](../instructions/coding-standards.instructions.md).
 See [API docs](../../docs/API.md) for reference.
 ```
 
 ### Reference Tools in Body
+
 ```markdown
 Use #tool:search to find related code.
 Use #tool:githubRepo to fetch examples.
@@ -148,6 +202,7 @@ Use #tool:githubRepo to fetch examples.
 ## 🎯 Quick Patterns
 
 ### Read-Only Analyzer Agent
+
 ```yaml
 ---
 name: Analyzer
@@ -163,6 +218,7 @@ handoffs:
 ```
 
 ### Implementation Agent
+
 ```yaml
 ---
 name: Implementer
@@ -173,6 +229,7 @@ tools: ['search', 'editFile', 'createFile']
 ```
 
 ### Simple Prompt with Input
+
 ```yaml
 ---
 name: create-component
@@ -223,7 +280,14 @@ Create a new component named ${input:componentName:Enter component name}.
 
 ## 📚 Resources
 
+### Official Documentation
+
 - [Customization Overview](https://code.visualstudio.com/docs/copilot/customization/overview)
 - [Custom Instructions](https://code.visualstudio.com/docs/copilot/customization/custom-instructions)
 - [Prompt Files](https://code.visualstudio.com/docs/copilot/customization/prompt-files)
 - [Custom Agents](https://code.visualstudio.com/docs/copilot/customization/custom-agents)
+
+### AI-Native Development
+
+- [PROSE Framework](https://danielmeppiel.github.io/awesome-ai-native/)
+- [APM CLI Documentation](https://github.com/danielmeppiel/awd-cli)

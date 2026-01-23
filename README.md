@@ -1,478 +1,753 @@
-# 🚀 AI Native Development Lab: Scaling AI-Native Development
+# 🚀 AI Native Development Lab: Scaling GitHub Copilot in the Enterprise
 
-> **From Vibe Coding to AI Native Development**: Learn to build structured AI workflows with VS Code and GitHub Copilot
+> **From Vibe Coding to AI Native Development**: Learn to build structured AI workflows with VS Code and GitHub Copilot using the [PROSE Framework](https://danielmeppiel.github.io/awesome-ai-native/docs/concepts/).
 
-[![VS Code](https://img.shields.io/badge/VS%20Code-1.96+-blue?logo=visualstudiocode)](https://code.visualstudio.com/)
+[![VS Code](https://img.shields.io/badge/VS%20Code-1.108+-blue?logo=visualstudiocode)](https://code.visualstudio.com/)
 [![GitHub Copilot](https://img.shields.io/badge/GitHub%20Copilot-Required-green?logo=github)](https://github.com/features/copilot)
+[![Duration](https://img.shields.io/badge/Duration-90%20min-orange)]()
 
 ---
 
-## 📋 Overview
+## 🤔 The Problem
 
-This hands-on lab teaches you to move beyond simple prompt-based coding into **structured AI engineering workflows**. You'll learn to create:
+You've seen Copilot work magic on small projects. But when you tried it on your enterprise codebase, something felt off:
 
-- **Custom Instructions** - Team standards that automatically apply to your code
-- **Prompt Files** - Reusable task workflows invoked with `/commands`
-- **Custom Agents** - Specialized AI personas with handoff capabilities
+- Copilot generated code that **ignored your team's patterns**
+- It used libraries **you're not allowed to use** (security, compliance)
+- The output was technically correct but **wrong for your context**
+- Every developer got **different results** for the same task
 
-By the end, you'll have a working multi-agent pipeline that either generates documentation or unit tests based on your team's standards.
-
----
-
-## 🎯 Learning Objectives
-
-| Objective | Outcome |
-|-----------|---------|
-| Create custom instructions | Auto-applied coding standards |
-| Build prompt files | Reusable `/commands` for common tasks |
-| Design custom agents | Specialized AI with handoffs |
-| Implement handoffs | Multi-agent sequential workflows |
+**This is the "Vibe Coding Cliff"** — ad-hoc prompting works until it doesn't. Enterprise brownfield codebases have constraints, legacy patterns, and tribal knowledge that Copilot can't learn from a single prompt.
 
 ---
 
-## 📚 Prerequisites
+## 🎯 What You'll Build
 
-### Required
-- [VS Code](https://code.visualstudio.com/) version 1.96 or later
-- [GitHub Copilot](https://github.com/features/copilot) subscription (Individual, Business, or Enterprise)
-- GitHub Copilot Chat extension installed
+By the end of this lab, you'll have a **working multi-agent pipeline** that generates documentation or tests following YOUR team's standards.
 
-### Recommended
-- A "brownfield" project you want to improve (your own codebase)
-- Basic familiarity with YAML syntax
-- Understanding of Markdown
+> 📚 **Theory**: This lab applies the [**PROSE Framework**](https://danielmeppiel.github.io/awesome-ai-native/docs/concepts/) for AI Native Development.
+
+| Exercise | What You Create | PROSE Element |
+|----------|-----------------|---------------|
+| **1** | `.instructions.md` — Scoped context with `applyTo` | **E**ngineering (Context) |
+| **2** | `.prompt.md` — Structured reusable tasks | **P**rompts |
+| **3** | `.agent.md` pair — Analyzer hands off to Generator | **O**rchestration |
+| **Scaling** | Skills demo — Agent discovers capabilities | **S**kills |
+
+**→ The result?** **R**eliability — consistent, repeatable output across your team.
+
+> *"Reliability isn't a technique you apply—it's the outcome of applying all other PROSE components systematically."*
 
 ---
 
-## ⚙️ Setup
+## ⏱️ Session Flow (90 minutes)
 
-### 1. Enable Required Settings
+| Section | Focus | Duration | Format |
+|---------|-------|----------|--------|
+| **Setup** | Verify environment, choose track | 5 min | Individual |
+| **Exercise 1** | Create modular instructions | 15 min | Hands-on |
+| **Exercise 2** | Build reusable prompts | 15 min | Hands-on |
+| **Exercise 3** | Design agents with handoffs | 20 min | Hands-on |
+| **Scaling** | Skills demo + APM hands-on | 20 min | Demo + hands-on |
+| **Wrap-Up** | Q&A + resources | 10 min | Discussion |
 
-Open VS Code Settings (`Cmd+,` / `Ctrl+,`) and ensure these are enabled:
+> 📖 Docs track and 🧪 Testing track run the **same exercises with different content**, then everyone converges for the Scaling section.
+
+---
+
+## ⚙️ Setup (5 min)
+
+### 1. Verify Your Environment
+
+- [ ] VS Code 1.108+ with GitHub Copilot extension
+- [ ] GitHub Copilot Chat working (test: open chat, type "hello")
+- [ ] This repo cloned: `git clone https://github.com/DevExpGbb/vibe-engineer-lab.git`
+
+### 2. Enable Required Settings
+
+Copy `.vscode/settings.json` to your project, or manually enable:
 
 ```json
 {
   "github.copilot.chat.codeGeneration.useInstructionFiles": true,
-  "chat.promptFiles": true,
-  "chat.instructionsFilesLocations": {
-    ".github/instructions": true
-  },
-  "chat.promptFilesLocations": {
-    ".github/prompts": true
-  },
-  "chat.agentFilesLocations": {
-    ".github/agents": true
-  }
+  "chat.promptFiles": true
 }
-```
-
-> 💡 **Tip**: Copy `.vscode/settings.json` from this repo to your project for pre-configured settings.
-
-### 2. Clone This Repository
-
-```bash
-git clone https://github.com/your-org/vibe-engineer-lab.git
-cd vibe-engineer-lab
-code .
 ```
 
 ### 3. Choose Your Track
 
-| Track | Best For | Focus |
-|-------|----------|-------|
-| [📖 Documentation](#-documentation-track) | Teams needing consistent docs | Auto-generate documentation |
-| [🧪 Testing](#-testing-track) | Teams improving test coverage | Auto-generate unit tests |
+Pick **ONE** track based on your interest — both teach the same concepts with different content:
+
+| Track | Best For | You'll Build |
+|-------|----------|--------------|
+| [📖 **Documentation**](#-documentation-track-exercises-1-3) | Teams needing consistent API docs | Instructions → `/generate-docs` → Doc Analyzer + Writer |
+| [🧪 **Testing**](#-testing-track-exercises-1-3) | Teams improving test coverage | Instructions → `/generate-tests` → Test Analyzer + Generator |
+
+> After completing exercises 1-3 in your track, everyone converges for the [Scaling](#-scaling-across-the-enterprise-20-min) section.
+
+### 4. Open Your Target Code
+
+Navigate to the brownfield sample: [`sample-projects/contoso-orders-python/`](sample-projects/contoso-orders-python/)
+
+> 🏗️ This is a realistic FastAPI app with legacy auth, "DO NOT MODIFY" constraints, and intentional test gaps
 
 ---
 
-## 📖 Documentation Track
+# 🛤️ Choose Your Track Below
 
-### Phase 1: Create Your Instructions File (15 min)
+> **Important:** Complete exercises 1-3 in your chosen track, then **everyone** proceeds to [Act 3: Scaling](#-act-3-scaling-across-the-enterprise-20-min).
 
-Create a file at `.github/instructions/documentation-standards.instructions.md`:
+---
+
+## 📖 Documentation Track (Exercises 1-3)
+
+### Exercise 1: Modular Instructions (15 min)
+
+#### 🔍 Discover the Problem
+
+Before creating anything, let's see why instructions matter:
+
+1. **Open** [`sample-projects/contoso-orders-python/src/services/order_service.py`](sample-projects/contoso-orders-python/src/services/order_service.py)
+
+2. **Ask Copilot** (without any instructions):
+   > "Add a docstring to the `create_order` method"
+
+3. **Observe what happens:**
+   - Does it use Google-style or NumPy-style docstrings?
+   - Does it match the existing style in the file?
+   - Does it include the `Raises` section for exceptions?
+
+💡 **This inconsistency is the problem.** Every developer gets different results.
+
+---
+
+#### 🛠️ Build Your Solution
+
+**Your task:** Create an instruction file that enforces YOUR documentation standards.
+
+1. **Create the file:** `.github/instructions/documentation-standards.instructions.md`
+
+2. **Start with this skeleton** (don't copy-paste the full solution!):
 
 ```yaml
 ---
-applyTo: "**/*.md"
+applyTo: "**/*.py"
 ---
 # Documentation Standards
 
-When writing or reviewing documentation:
+## Docstring Format
+<!-- What style? Google, NumPy, reStructuredText? -->
 
-## Structure
-- Use descriptive headings (H2 for sections, H3 for subsections)
-- Include a brief overview at the top of each document
-- Add code examples for technical concepts
+## Required Sections
+<!-- What must every docstring include? Args? Returns? Raises? -->
 
-## Style
-- Write in active voice
-- Keep sentences concise (max 25 words)
-- Use bullet points for lists of 3+ items
-
-## Code Examples
-- Include language identifier in code blocks
-- Add comments explaining complex logic
-- Show both input and expected output when relevant
+## Examples
+<!-- Should docstrings include usage examples? When? -->
 ```
 
-**✅ Test it:** Open any `.md` file and ask Copilot a documentation question. It should follow your standards!
+1. **Fill in YOUR standards** based on what you observed in the codebase:
+   - Look at existing docstrings in the project
+   - What patterns should be consistent?
+   - What's missing that should always be there?
 
 ---
 
-### Phase 2: Create Your Prompt File (15 min)
+#### ✅ Validate Your Work
 
-Create a file at `.github/prompts/generate-docs.prompt.md`:
+1. **Reopen** `order_service.py`
+2. **Ask the same question:** "Add a docstring to the `create_order` method"
+3. **Compare:** Does Copilot now follow YOUR standards?
+
+---
+
+#### 📊 Compare with Golden Example
+
+When you're done, compare your solution with our reference implementation:
+→ [`golden-examples/documentation-track/.github/instructions/documentation-standards.instructions.md`](golden-examples/documentation-track/.github/instructions/documentation-standards.instructions.md)
+
+**Reflection questions:**
+
+- What did you include that we didn't?
+- What did we include that you missed?
+- Which version would work better for YOUR team?
+
+---
+
+#### 🏆 Challenge (if time permits)
+
+Create a **second** instruction file for a different file type:
+
+- Markdown style guide for `**/*.md` files
+- API endpoint patterns for `**/api/**/*.py` files
+
+---
+
+### Exercise 2: Reusable Prompts (15 min)
+
+#### 🔍 Discover the Problem
+
+You've created great standards. But what if you want to generate docs for a whole file at once?
+
+1. **Try asking Copilot:** "Generate documentation for all functions in this file"
+2. **Notice:** You have to explain your requirements every time. That's tedious.
+
+💡 **Prompt files solve this** — they're reusable commands you invoke with `/`.
+
+---
+
+#### 🛠️ Build Your Solution
+
+**Your task:** Create a prompt file that generates documentation on demand.
+
+1. **Create the file:** `.github/prompts/generate-docs.prompt.md`
+
+2. **Start with the template:** [`starter-templates/prompt-template.prompt.md`](starter-templates/prompt-template.prompt.md)
+
+3. **Customize it for documentation generation:**
+   - What `tools` does the agent need? (`search`, `createFile`, `editFile`)
+   - How should it reference your instructions file?
+   - What variables will you use? (`${file}`, `${selection}`)
+
+4. **Key insight:** Use `[text](path)` syntax to reference your instructions:
+
+   ```markdown
+   Follow the standards in [documentation-standards](../instructions/documentation-standards.instructions.md)
+   ```
+
+---
+
+#### ✅ Validate Your Work
+
+1. **Open** any Python file in the sample project
+2. **Type in Copilot Chat:** `/generate-docs`
+3. **Verify:** Does the command appear? Does it use your prompt?
+
+---
+
+#### 📊 Compare with Golden Example
+
+→ [`golden-examples/documentation-track/.github/prompts/generate-docs.prompt.md`](golden-examples/documentation-track/.github/prompts/generate-docs.prompt.md)
+
+---
+
+### Exercise 3: Agents with Handoffs (20 min)
+
+#### 🔍 Discover the Problem
+
+Prompt files work great, but complex tasks need separation of concerns:
+
+- **Analysis** should be thorough (read-only, no side effects)
+- **Generation** should be focused (create/edit files)
+
+Combining both in one prompt leads to:
+
+- Analysis that's rushed to get to generation
+- Generation that missed important context
+
+💡 **Multi-agent handoffs solve this** — specialized agents that collaborate.
+
+---
+
+#### 🛠️ Build Your Solution
+
+**Your task:** Create two agents that work together.
+
+##### Agent 1: Doc Analyzer (read-only)
+
+1. **Create:** `.github/agents/doc-analyzer.agent.md`
+
+2. **Start with template:** [`starter-templates/agent-template.agent.md`](starter-templates/agent-template.agent.md)
+
+3. **Customize for analysis:**
+   - Give it read-only tools: `search`, `usages`, `fetch`
+   - Define its persona: "You analyze code to identify documentation needs"
+   - Add a **handoff** to the writer agent (this is the key!)
+
+**Handoff syntax** (add to frontmatter):
 
 ```yaml
----
-name: generate-docs
-description: Generate documentation for the current file or selection
-agent: agent
-tools: ['search', 'editFile', 'createFile']
----
-# Generate Documentation
-
-Generate comprehensive documentation for the following code.
-
-## Context
-- File: ${file}
-- Selection: ${selection}
-
-## Requirements
-Follow the documentation standards in [documentation-standards](../instructions/documentation-standards.instructions.md).
-
-## Output
-Create or update a markdown file with:
-1. Overview of the code's purpose
-2. API reference (functions, classes, methods)
-3. Usage examples
-4. Any important notes or caveats
-```
-
-**✅ Test it:** Type `/generate-docs` in Copilot Chat and select some code!
-
----
-
-### Phase 3: Create Your Agents (20 min)
-
-#### Agent 1: Doc Analyzer
-
-Create `.github/agents/doc-analyzer.agent.md`:
-
-```yaml
----
-name: Doc Analyzer
-description: Analyze code structure for documentation
-tools: ['search', 'usages', 'fetch']
 handoffs:
   - label: "📝 Write Documentation"
     agent: doc-writer
-    prompt: "Based on my analysis above, generate comprehensive documentation."
+    prompt: "Based on my analysis, generate documentation."
     send: false
----
-# Documentation Analyzer
-
-You are a documentation analyst. Your job is to analyze code and identify what needs to be documented.
-
-## Your Tasks
-1. Identify all public functions, classes, and methods
-2. Determine the purpose of each component
-3. Find existing documentation gaps
-4. Note any complex logic that needs explanation
-
-## Guidelines
-- DO NOT edit any files
-- Focus on understanding, not writing
-- List your findings clearly
-- Prepare a summary for the documentation writer
-
-When you're done analyzing, use the handoff to pass your findings to the Doc Writer.
 ```
 
-#### Agent 2: Doc Writer
+##### Agent 2: Doc Writer (creates files)
 
-Create `.github/agents/doc-writer.agent.md`:
+1. **Create:** `.github/agents/doc-writer.agent.md`
+
+2. **Give it editing tools:** `createFile`, `editFile`, `search`
+
+3. **Define its persona:** "You create documentation based on analysis"
+
+4. **Reference your instruction file** in the body
+
+---
+
+#### ✅ Validate Your Work
+
+1. **Open Copilot Chat**
+2. **Select "Doc Analyzer"** from the agent dropdown (@ menu)
+3. **Ask it to analyze** a file
+4. **Look for the handoff button** — it should appear after analysis!
+5. **Click the button** to hand off to Doc Writer
+
+---
+
+#### 📊 Compare with Golden Examples
+
+- Analyzer: [`golden-examples/documentation-track/.github/agents/doc-analyzer.agent.md`](golden-examples/documentation-track/.github/agents/doc-analyzer.agent.md)
+- Writer: [`golden-examples/documentation-track/.github/agents/doc-writer.agent.md`](golden-examples/documentation-track/.github/agents/doc-writer.agent.md)
+
+---
+
+#### 🏆 Challenge (if time permits)
+
+**Option A: Add a third agent**
+
+Add a "Doc Reviewer" that reviews generated documentation, suggests improvements, and has a handoff back to Doc Writer for revisions.
+
+**Option B: Parallel subagents (Advanced)**
+
+Modify your Analyzer to:
+
+1. Break the project into **independent documentation tasks** (one per module)
+2. Output a task list with dependencies
+3. Have the Generator use `runSubagent` tool to spawn parallel workers per critical path
+
+This demonstrates the PROSE Orchestration principle: *decompose big tasks into smaller, parallelizable units*.
+
+> 💡 **Going Further**: This same pattern works with the **GitHub Coding Agent** in the cloud. Using the [GitHub MCP Server](https://github.com/github/github-mcp-server), your Generator can create GitHub Issues (`issue_write`) and assign Copilot Coding Agents on the cloud to work them asynchronously (`assign_copilot_to_issue`). *Watch the facilitator demo this in the Scaling section!*
+
+---
+
+> ✅ **Completed Exercises 1-3?** Continue to [Scaling Across the Enterprise](#-scaling-across-the-enterprise-20-min)
+
+---
+
+## 🧪 Testing Track (Exercises 1-3)
+
+### Exercise 1: Modular Instructions (15 min)
+
+#### 🔍 Discover the Problem
+
+Before creating anything, let's see why instructions matter:
+
+1. **Open** [`sample-projects/contoso-orders-python/src/services/order_service.py`](sample-projects/contoso-orders-python/src/services/order_service.py)
+
+2. **Ask Copilot** (without any instructions):
+   > "Write a unit test for the `create_order` method"
+
+3. **Observe what happens:**
+   - Does it use `pytest` or `unittest`?
+   - Does it follow Arrange-Act-Assert pattern?
+   - Does it mock the `LegacyAuthProvider` (which you MUST use)?
+   - Does it use `structlog` for logging assertions?
+
+💡 **This inconsistency is the problem.** Every developer gets different test patterns.
+
+---
+
+#### 🛠️ Build Your Solution
+
+**Your task:** Create an instruction file that enforces YOUR testing standards.
+
+1. **Create the file:** `.github/instructions/testing-standards.instructions.md`
+
+2. **Start with this skeleton** (don't copy-paste the full solution!):
 
 ```yaml
 ---
-name: Doc Writer
-description: Write documentation based on analysis
-tools: ['editFile', 'createFile', 'search']
----
-# Documentation Writer
-
-You are a technical writer. Your job is to create clear, comprehensive documentation.
-
-## Your Tasks
-1. Review the analysis provided
-2. Create or update documentation files
-3. Follow the team's documentation standards
-4. Include code examples where helpful
-
-## Standards
-Follow the guidelines in [documentation-standards](../instructions/documentation-standards.instructions.md).
-
-## Output Format
-- Create `.md` files in a `docs/` folder
-- Use consistent heading hierarchy
-- Include a table of contents for longer docs
-```
-
-**✅ Test it:** Select "Doc Analyzer" from the agent dropdown, analyze some code, then click the handoff button!
-
----
-
-## 🧪 Testing Track
-
-### Phase 1: Create Your Instructions File (15 min)
-
-Create a file at `.github/instructions/testing-standards.instructions.md`:
-
-```yaml
----
-applyTo: "**/*.test.{js,ts,jsx,tsx,py}"
+applyTo: "**/test_*.py"
 ---
 # Testing Standards
 
-When writing unit tests:
+## Framework
+<!-- pytest? unittest? What's the project using? -->
 
-## Structure
-- Use descriptive test names: `should [expected behavior] when [condition]`
-- Group related tests with describe/context blocks
-- Follow Arrange-Act-Assert pattern
+## Test Structure
+<!-- What pattern? AAA? Given-When-Then? -->
 
-## Coverage
-- Test happy path and edge cases
-- Include error handling tests
-- Mock external dependencies
+## Naming Convention
+<!-- How should tests be named? -->
 
-## Best Practices
-- One assertion per test (when possible)
-- Keep tests independent and isolated
-- Use meaningful test data, not random values
+## Mocking Rules
+<!-- What MUST be mocked? What auth provider? -->
 ```
 
-**✅ Test it:** Open any test file and ask Copilot about testing. It should follow your standards!
+1. **Fill in YOUR standards** by analyzing the existing tests:
+   - Look at [`sample-projects/contoso-orders-python/tests/`](sample-projects/contoso-orders-python/tests/)
+   - What patterns are already established?
+   - What constraints does the legacy auth impose?
 
 ---
 
-### Phase 2: Create Your Prompt File (15 min)
+#### ✅ Validate Your Work
 
-Create a file at `.github/prompts/generate-tests.prompt.md`:
+1. **Reopen** `order_service.py`
+2. **Ask the same question:** "Write a unit test for the `create_order` method"
+3. **Compare:** Does Copilot now follow YOUR standards?
+
+---
+
+#### 📊 Compare with Golden Example
+
+When you're done, compare your solution with our reference:
+→ [`golden-examples/testing-track/.github/instructions/testing-standards.instructions.md`](golden-examples/testing-track/.github/instructions/testing-standards.instructions.md)
+
+**Reflection questions:**
+
+- Did you capture the `LegacyAuthProvider` constraint?
+- How specific were your mocking rules?
+- What edge cases did you think to include?
+
+---
+
+#### 🏆 Challenge (if time permits)
+
+Create a **second** instruction file for integration tests:
+
+- Different patterns for `**/integration_test_*.py`
+- Database setup/teardown requirements
+
+---
+
+### Exercise 2: Reusable Prompts (15 min)
+
+#### 🔍 Discover the Problem
+
+You've created great testing standards. But generating tests one-by-one is tedious.
+
+1. **Try asking Copilot:** "Generate tests for all untested methods in this file"
+2. **Notice:** You have to explain the context every time. That's inefficient.
+
+💡 **Prompt files solve this** — they're reusable commands you invoke with `/`.
+
+---
+
+#### 🛠️ Build Your Solution
+
+**Your task:** Create a prompt file that generates tests on demand.
+
+1. **Create the file:** `.github/prompts/generate-tests.prompt.md`
+
+2. **Start with the template:** [`starter-templates/prompt-template.prompt.md`](starter-templates/prompt-template.prompt.md)
+
+3. **Customize it for test generation:**
+   - What `tools` does the agent need? (`search`, `createFile`, `editFile`)
+   - How should it reference your instruction file?
+   - What should it analyze: `${file}` or `${selection}`?
+
+4. **Key insight:** Reference your instruction file:
+
+   ```markdown
+   Follow the standards in [testing-standards](../instructions/testing-standards.instructions.md)
+   ```
+
+---
+
+#### ✅ Validate Your Work
+
+1. **Open** any Python file in the sample project
+2. **Type in Copilot Chat:** `/generate-tests`
+3. **Verify:** Does the command appear? Does it use your testing standards?
+
+---
+
+#### 📊 Compare with Golden Example
+
+→ [`golden-examples/testing-track/.github/prompts/generate-tests.prompt.md`](golden-examples/testing-track/.github/prompts/generate-tests.prompt.md)
+
+---
+
+### Exercise 3: Agents with Handoffs (20 min)
+
+#### 🔍 Discover the Problem
+
+Good tests require good analysis first:
+
+- **What needs testing?** (public methods, edge cases, error paths)
+- **What needs mocking?** (external services, legacy auth)
+- **What's already covered?** (avoid duplicate tests)
+
+A single prompt tries to do everything at once. That leads to:
+
+- Shallow analysis
+- Missed edge cases
+- Redundant tests
+
+💡 **Multi-agent handoffs solve this** — an Analyzer thinks, a Generator acts.
+
+---
+
+#### 🛠️ Build Your Solution
+
+**Your task:** Create two agents that work together.
+
+##### Agent 1: Test Analyzer (read-only)
+
+1. **Create:** `.github/agents/test-analyzer.agent.md`
+
+2. **Start with template:** [`starter-templates/agent-template.agent.md`](starter-templates/agent-template.agent.md)
+
+3. **Customize for analysis:**
+   - Read-only tools: `search`, `usages`, `fetch`
+   - Persona: "You analyze code to identify what needs testing"
+   - Output: List of test cases with edge cases and mocking requirements
+
+4. **Add the handoff** (in frontmatter):
 
 ```yaml
----
-name: generate-tests
-description: Generate unit tests for the current file or selection
-agent: agent
-tools: ['search', 'editFile', 'createFile']
----
-# Generate Unit Tests
-
-Generate comprehensive unit tests for the following code.
-
-## Context
-- File: ${file}
-- Selection: ${selection}
-
-## Requirements
-Follow the testing standards in [testing-standards](../instructions/testing-standards.instructions.md).
-
-## Output
-Create a test file with:
-1. Tests for all public functions/methods
-2. Happy path tests
-3. Edge case tests
-4. Error handling tests
-```
-
-**✅ Test it:** Type `/generate-tests` in Copilot Chat and select a function!
-
----
-
-### Phase 3: Create Your Agents (20 min)
-
-#### Agent 1: Test Analyzer
-
-Create `.github/agents/test-analyzer.agent.md`:
-
-```yaml
----
-name: Test Analyzer
-description: Analyze code to identify what needs testing
-tools: ['search', 'usages', 'fetch']
 handoffs:
   - label: "🧪 Generate Tests"
     agent: test-generator
-    prompt: "Based on my analysis above, generate comprehensive unit tests."
+    prompt: "Based on my analysis, generate comprehensive tests."
     send: false
----
-# Test Analyzer
-
-You are a test planning specialist. Your job is to analyze code and plan what tests are needed.
-
-## Your Tasks
-1. Identify all testable functions and methods
-2. Determine input parameters and return types
-3. Identify edge cases and error conditions
-4. Check for existing test coverage gaps
-
-## Guidelines
-- DO NOT edit any files
-- Focus on analysis, not implementation
-- List each function with its test cases needed
-- Note any mocking requirements
-
-When done, use the handoff to pass your test plan to the Test Generator.
 ```
 
-#### Agent 2: Test Generator
+##### Agent 2: Test Generator (creates files)
 
-Create `.github/agents/test-generator.agent.md`:
+1. **Create:** `.github/agents/test-generator.agent.md`
 
-```yaml
+2. **Editing tools:** `createFile`, `editFile`, `search`
+
+3. **Persona:** "You implement tests based on the analysis provided"
+
+4. **Reference your testing instruction file**
+
 ---
-name: Test Generator
-description: Generate unit tests based on analysis
-tools: ['editFile', 'createFile', 'search']
+
+#### ✅ Validate Your Work
+
+1. **Open Copilot Chat**
+2. **Select "Test Analyzer"** from the @ menu
+3. **Analyze a file** — look for thorough output (edge cases, mocking needs)
+4. **Click the handoff button** when it appears
+5. **Verify** the Test Generator creates proper test files
+
 ---
-# Test Generator
 
-You are a test implementation specialist. Your job is to write comprehensive unit tests.
+#### 📊 Compare with Golden Examples
 
-## Your Tasks
-1. Review the test plan provided
-2. Create test files following project conventions
-3. Implement all identified test cases
-4. Add appropriate mocks and fixtures
+- Analyzer: [`golden-examples/testing-track/.github/agents/test-analyzer.agent.md`](golden-examples/testing-track/.github/agents/test-analyzer.agent.md)
+- Generator: [`golden-examples/testing-track/.github/agents/test-generator.agent.md`](golden-examples/testing-track/.github/agents/test-generator.agent.md)
 
-## Standards
-Follow the guidelines in [testing-standards](../instructions/testing-standards.instructions.md).
+---
 
-## Output Format
-- Create test files next to source files (e.g., `foo.test.ts`)
-- Use the project's testing framework
-- Include setup and teardown as needed
+#### 🏆 Challenge (if time permits)
+
+**Option A: Add a third agent**
+
+Add a "Test Runner" that runs generated tests, reports failures, and has a handoff to Test Generator for fixes.
+
+**Option B: Parallel subagents (Advanced)**
+
+Modify your Analyzer to:
+
+1. Break the project into **independent test tasks** (one per untested module)
+2. Output a task dependency tree
+3. Have the Generator use `runSubagent` tool to spawn parallel test writers per critical path
+
+This demonstrates the PROSE Orchestration principle: *decompose big tasks into smaller, parallelizable units*.
+
+> 💡 **Going Further**: This same pattern works with the **GitHub Coding Agent** in the cloud. Using the [GitHub MCP Server](https://github.com/github/github-mcp-server), your Generator can create GitHub Issues (`issue_write`) and assign GitHub Copilot Coding Agents on the cloud to work them asynchronously (`assign_copilot_to_issue`). *Watch the facilitator demo this in the Scaling section!*
+
+---
+
+> ✅ **Completed Exercises 1-3?** Continue below!
+
+---
+
+# ⚡ Scaling Across the Enterprise (20 min)
+
+> **Everyone converges here** — regardless of which track you chose.
+
+*You've built instructions, prompts, and agents. Now let's see how to share them across your entire organization.*
+
+> **Format:** Demos by facilitators + one hands-on APM exercise
+
+### Agent Skills: Composable Capabilities (5 min demo)
+
+Everything you built in Act 1-2 can be **bundled into a Skill** — a package the agent discovers and activates automatically.
+
+**The key difference:** You invoke prompts with `/`. You select agents in the IDE. But skills? **The agent finds them based on your intent.**
+
+#### Skill Structure
+
+```
+unit-testing-skill/
+├── SKILL.md                    # Frontmatter + description (how agent finds it)
+├── instructions/               # Standards that apply
+├── prompts/                    # Reusable commands
+└── references/                 # Context documents
 ```
 
-**✅ Test it:** Select "Test Analyzer" from the agent dropdown, analyze a function, then click the handoff button!
+**See the complete examples:**
+
+- Testing skill: [`golden-examples/skills-demo/unit-testing-skill/`](golden-examples/skills-demo/unit-testing-skill/)
+- Documentation skill: [`golden-examples/skills-demo/documentation-skill/`](golden-examples/skills-demo/documentation-skill/)
 
 ---
 
-## 📁 Project Structure
+### Distribution at Scale: APM (12 min — 5 min demo + 7 min hands-on)
 
+How do pioneers share their primitives with consumers?
+
+#### 🎬 Demo: Watch the Facilitator
+
+```bash
+# Install a skill from a shared registry
+apm install github/awesome-copilot/skills/azure-static-web-apps
+
+# Compile instructions into nested AGENTS.md (progressive disclosure)
+apm compile --verbose
 ```
-vibe-engineer-lab/
-├── README.md                    # This file
-├── lab-structure.md             # Detailed lab structure
-├── cheatsheet.md                # Quick reference
-├── .vscode/
-│   └── settings.json            # Pre-configured settings
-├── golden-examples/             # Complete working examples
-│   ├── documentation-track/
-│   └── testing-track/
-└── starter-templates/           # Empty templates to start from
-```
+
+**What this does:**
+
+- Skills install into `.github/skills/`  
+- Instructions become **nested AGENTS.md files** in each folder
+- The agent sees **scoped context** — API rules in `/api/`, DB rules in `/data/`
 
 ---
 
-## 🔧 Starter Templates
+#### 🛠️ Your Turn: Install a Skill
 
-Copy these templates to your project to get started quickly:
+1. **Install APM CLI** (if not already):
 
-| Template | Use For |
-|----------|---------|
-| [`starter-templates/instructions-template.instructions.md`](starter-templates/instructions-template.instructions.md) | Creating instruction files |
-| [`starter-templates/prompt-template.prompt.md`](starter-templates/prompt-template.prompt.md) | Creating prompt files |
-| [`starter-templates/agent-template.agent.md`](starter-templates/agent-template.agent.md) | Creating agent files |
+   ```bash
+   curl -sSL https://raw.githubusercontent.com/danielmeppiel/apm/main/install.sh | sh
+   ```
 
----
+2. **Run compile** on your project:
 
-## 📖 Official Documentation
+   ```bash
+   apm compile --verbose
+   ```
 
-Essential reading for deeper understanding:
-
-| Topic | Link |
-|-------|------|
-| **Customization Overview** | [VS Code Docs: Customization](https://code.visualstudio.com/docs/copilot/customization/overview) |
-| **Custom Instructions** | [VS Code Docs: Instructions](https://code.visualstudio.com/docs/copilot/customization/custom-instructions) |
-| **Prompt Files** | [VS Code Docs: Prompts](https://code.visualstudio.com/docs/copilot/customization/prompt-files) |
-| **Custom Agents** | [VS Code Docs: Agents](https://code.visualstudio.com/docs/copilot/customization/custom-agents) |
+3. **Observe:** Look at the generated `AGENTS.md` files in different folders
 
 ---
 
-## 🎯 Quick Reference
+### The Pioneer/Consumer Model (3 min)
 
-### Instruction File Frontmatter
+Scaling AI-native development across the enterprise:
+
+| Role | % | What They Do |
+|------|---|--------------|
+| **Pioneers** | 5% | Create primitives, skills, patterns |
+| **Validators** | 20% | Test and refine in real workflows |
+| **Consumers** | 75% | Use curated skills — get benefits without authoring |
+
+> *"Pioneers capture patterns once, everyone benefits forever."*
+
+---
+
+## 📁 What's in This Repository
+
+| Folder | Purpose | When to Use |
+|--------|---------|-------------|
+| [`sample-projects/`](sample-projects/) | Brownfield code to practice on | Exercises 1-3 |
+| [`golden-examples/`](golden-examples/) | Complete reference implementations | After each exercise to compare |
+| [`starter-templates/`](starter-templates/) | Minimal scaffolds to start from | When building your own |
+| [`.github/`](.github/) | Where YOU create your files | During exercises |
+
+---
+
+## 🔧 Quick Reference
+
+### Files You'll Create
+
+| File | Location | Purpose |
+|------|----------|---------|
+| Instructions | `.github/instructions/*.instructions.md` | Team standards that auto-apply |
+| Prompts | `.github/prompts/*.prompt.md` | Reusable `/commands` |
+| Agents | `.github/agents/*.agent.md` | Specialized AI personas |
+
+### Key Frontmatter
+
+**Instructions:**
+
 ```yaml
 ---
 applyTo: "**/*.py"    # Glob pattern for auto-apply
 ---
 ```
 
-### Prompt File Frontmatter
+**Prompts:**
+
 ```yaml
 ---
-name: my-prompt           # Command name after /
+name: my-command
 description: What it does
-agent: agent              # ask | edit | agent | custom-agent-name
 tools: ['search', 'editFile', 'createFile']
 ---
 ```
 
-### Agent File Frontmatter
+**Agents:**
+
 ```yaml
 ---
 name: My Agent
-description: What the agent does
-tools: ['search', 'usages']
+description: What it does
+tools: ['search', 'usages', 'runSubagent']
 handoffs:
   - label: "Next Step"
     agent: other-agent
-    prompt: "Continue with..."
-    send: false
 ---
 ```
 
-### Variables (for Prompt Files)
+### Available Tools
+
+| Tool | Purpose |
+|------|---------|
+| `search` | Search codebase |
+| `usages` | Find references |
+| `editFile` | Modify existing files |
+| `createFile` | Create new files |
+| `runSubagent` | Spawn parallel subagent for independent task |
+| `fetch` | Fetch URLs |
+
+### Variables for Prompts
+
 | Variable | Description |
 |----------|-------------|
 | `${file}` | Current file path |
 | `${selection}` | Selected text |
-| `${input:name}` | User input |
-| `${input:name:placeholder}` | With placeholder |
+| `${input:name}` | User input prompt |
+
+→ Full reference: [`cheatsheet.md`](cheatsheet.md)
 
 ---
 
-## ❓ Troubleshooting
+## ✅ Success Criteria
 
-### Instructions not applying?
-1. Check `applyTo` glob pattern matches your file
-2. Verify settings are enabled
-3. Restart VS Code if needed
+By the end of the lab, you should have:
 
-### Prompt not showing?
-1. Ensure file is in `.github/prompts/` folder
-2. Check frontmatter syntax (YAML)
-3. Verify `chat.promptFiles` is enabled
-
-### Handoff button not appearing?
-1. Check `handoffs` array syntax in agent file
-2. Ensure target agent exists
-3. Verify agent name matches exactly
+| ✓ | Deliverable | How to Verify |
+|---|-------------|---------------|
+| [ ] | 2 Instruction files | Open matching file → Copilot follows your standards |
+| [ ] | 1 Prompt file | Type `/yourcommand` → it appears and works |
+| [ ] | 2 Agent files with handoff | Select agent → handoff button appears |
+| [ ] | APM-compiled output | `AGENTS.md` files exist in subfolders |
 
 ---
 
-## 📝 License
+## 📖 Resources
 
-This lab is provided for educational purposes. Feel free to adapt for your team's training needs.
+| Topic | Link |
+|-------|------|
+| VS Code Customization | [code.visualstudio.com/docs/copilot/customization](https://code.visualstudio.com/docs/copilot/customization/overview) |
+| AI-Native Development Guide | [danielmeppiel.github.io/awesome-ai-native](https://danielmeppiel.github.io/awesome-ai-native/) |
+| PROSE Framework Concepts | [Awesome AI-Native: Concepts](https://danielmeppiel.github.io/awesome-ai-native/docs/concepts/) |
 
 ---
 
 ## 🙏 Acknowledgments
 
-- VS Code and GitHub Copilot teams for the customization features
-- The AI-native development community for inspiration
+- VS Code and GitHub Copilot teams
+- The AI-native development community
 
 ---
 

@@ -1,0 +1,22 @@
+{
+    "name": "Vibe Engineer Lab",
+    "image": "mcr.microsoft.com/devcontainers/universal:2",
+    "features": {
+        "ghcr.io/devcontainers/features/python:1": {
+            "version": "3.11"
+        }
+    },
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "github.copilot",
+                "github.copilot-chat"
+            ],
+            "settings": {
+                "editor.formatOnSave": true
+            }
+        }
+    },
+    // Install APM CLI after container creation
+    "postCreateCommand": "pip install --user apm-cli && apm --version"
+}
