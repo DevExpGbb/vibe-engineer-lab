@@ -730,7 +730,7 @@ By the end of the lab, you should have:
 | [ ] | 2 Instruction files | Open matching file → Copilot follows your standards |
 | [ ] | 1 Prompt file | Type `/yourcommand` → it appears and works |
 | [ ] | 2 Agent files with handoff | Select agent → handoff button appears |
-| [ ] | APM-compiled output | `AGENTS.md` files exist in subfolders |
+| [ ] | APM-installed skills | You've installed a community skill and an `apm.yml` file contains your project dependencies |
 
 ---
 
