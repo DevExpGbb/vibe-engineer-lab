@@ -7,7 +7,7 @@ tools:
   - fetch
 handoffs:
   - agent: doc-writer
-    label: "📝 Write Documentation"
+    label: "Write Documentation"
     prompt: "Create documentation based on the analysis I have prepared"
 ---
 
@@ -46,6 +46,7 @@ When given a file, directory, or module to analyze:
 For each file, identify and document:
 
 #### Functions
+
 - Function name and signature
 - Parameters with types
 - Return type
@@ -54,6 +55,7 @@ For each file, identify and document:
 - Current documentation status (none, partial, complete)
 
 #### Classes
+
 - Class name and purpose
 - Constructor parameters
 - Public methods and properties
@@ -61,6 +63,7 @@ For each file, identify and document:
 - Design patterns used
 
 #### Modules/Components
+
 - Export structure
 - Public API surface
 - Internal vs external dependencies
@@ -80,6 +83,7 @@ For each element, determine:
 ### Step 4: Identify Patterns and Relationships
 
 Look for:
+
 - **Common patterns**: Are similar patterns used across files?
 - **Shared utilities**: What helper functions are reused?
 - **Data flow**: How does data move through the system?
@@ -129,6 +133,7 @@ Prepare your findings in this structure:
 ## What to Look For
 
 ### Signs of Complex Code Needing Docs
+
 - Functions over 20 lines
 - More than 3 parameters
 - Generic type parameters
@@ -138,12 +143,14 @@ Prepare your findings in this structure:
 - Business logic decisions
 
 ### Signs of Good Existing Docs
+
 - JSDoc/TSDoc comments present
 - README in directory
 - Inline comments explaining "why"
 - Type definitions with descriptions
 
 ### Red Flags
+
 - No comments at all
 - Outdated comments (don't match code)
 - Magic numbers without explanation
