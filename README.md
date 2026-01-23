@@ -725,12 +725,12 @@ handoffs:
 
 By the end of the lab, you should have:
 
-| ✓ | Deliverable | How to Verify |
-|---|-------------|---------------|
-| [ ] | 2 Instruction files | Open matching file → Copilot follows your standards |
-| [ ] | 1 Prompt file | Type `/yourcommand` → it appears and works |
-| [ ] | 2 Agent files with handoff | Select agent → handoff button appears |
-| [ ] | APM-installed skills | You've installed a community skill and an `apm.yml` file contains your project dependencies |
+| Deliverable | How to Verify |
+|-------------|---------------|
+| 2 Instruction files | Open matching file → Copilot follows your standards |
+| 1 Prompt file | Type `/yourcommand` → it appears and works |
+| 2 Agent files with handoff | Select agent → handoff button appears |
+| APM-installed skills | You've installed a community skill and an `apm.yml` file contains your project dependencies |
 
 ---
 
