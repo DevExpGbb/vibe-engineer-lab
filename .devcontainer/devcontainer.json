@@ -1,5 +1,5 @@
 {
-    "name": "Vibe Engineer Lab",
+    "name": "AI Native Development Lab",
     "image": "mcr.microsoft.com/devcontainers/universal:2",
     "features": {
         "ghcr.io/devcontainers/features/python:1": {
@@ -10,13 +10,16 @@
         "vscode": {
             "extensions": [
                 "github.copilot",
-                "github.copilot-chat"
+                "github.copilot-chat",
+                "ms-python.python"
             ],
             "settings": {
-                "editor.formatOnSave": true
+                "editor.formatOnSave": true,
+                "github.copilot.chat.codeGeneration.useInstructionFiles": true,
+                "chat.promptFiles": true
             }
         }
     },
-    // Install APM CLI after container creation
-    "postCreateCommand": "pip install --user apm-cli && apm --version"
+    // Install APM CLI and Python dependencies after container creation
+    "postCreateCommand": "pip install --user apm-cli && pip install -r sample-projects/contoso-orders-python/requirements.txt"
 }

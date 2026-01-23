@@ -61,7 +61,7 @@ By the end of this lab, you'll have a **working multi-agent pipeline** that gene
 
 - [ ] VS Code 1.108+ with GitHub Copilot extension
 - [ ] GitHub Copilot Chat working (test: open chat, type "hello")
-- [ ] This repo cloned: `git clone https://github.com/DevExpGbb/vibe-engineer-lab.git`
+- [ ] This repo cloned: `git clone https://github.com/DevExpGbb/ai-native-dev-lab.git`
 
 ### 2. Enable Required Settings
 
