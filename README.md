@@ -84,7 +84,7 @@ Navigate to the brownfield sample: [`sample-projects/contoso-orders-python/`](sa
 
 # 🛤️ Choose Your Track Below
 
-> **Important:** Complete exercises 1-3 in your chosen track, then **everyone** proceeds to [Act 3: Scaling](#-act-3-scaling-across-the-enterprise-20-min).
+> **Important:** Complete exercises 1-3 in your chosen track, then **everyone** proceeds to [Scaling Across the Enterprise](#-scaling-across-the-enterprise-20-min).
 
 ---
 
