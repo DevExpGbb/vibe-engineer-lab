@@ -63,18 +63,7 @@ By the end of this lab, you'll have a **working multi-agent pipeline** that gene
 - [ ] GitHub Copilot Chat working (test: open chat, type "hello")
 - [ ] This repo cloned: `git clone https://github.com/DevExpGbb/ai-native-dev-lab.git`
 
-### 2. Enable Required Settings
-
-Copy `.vscode/settings.json` to your project, or manually enable:
-
-```json
-{
-  "github.copilot.chat.codeGeneration.useInstructionFiles": true,
-  "chat.promptFiles": true
-}
-```
-
-### 3. Choose Your Track
+### 2. Choose Your Track
 
 Pick **ONE** track based on your interest — both teach the same concepts with different content:
 
@@ -85,7 +74,7 @@ Pick **ONE** track based on your interest — both teach the same concepts with 
 
 > After completing exercises 1-3 in your track, everyone converges for the [Scaling](#-scaling-across-the-enterprise-20-min) section.
 
-### 4. Open Your Target Code
+### 3. Open Your Target Code
 
 Navigate to the brownfield sample: [`sample-projects/contoso-orders-python/`](sample-projects/contoso-orders-python/)
 
