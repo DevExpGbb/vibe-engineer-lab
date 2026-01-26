@@ -7,6 +7,10 @@
             "version": "latest",
             "bicepVersion": "latest"
         },
+        "ghcr.io/devcontainers/features/github-cli:1": {
+            "installDirectlyFromGitHubRelease": true,
+            "version": "latest"
+        },
         "ghcr.io/devcontainers-community/npm-features/typescript:1": {
             "version": "latest"
         },
@@ -28,6 +32,6 @@
             }
         }
     },
-    // Install APM CLI and Python dependencies after container creation
-    "postCreateCommand": "pip install --user apm-cli && pip install -r sample-projects/contoso-orders-python/requirements.txt"
+    // Install APM CLI, Copilot CLI, and Python dependencies after container creation
+    "postCreateCommand": "pip install --user apm-cli && gh extension install github/gh-copilot && pip install -r sample-projects/contoso-orders-python/requirements.txt"
 }
