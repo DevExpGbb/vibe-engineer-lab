@@ -69,8 +69,8 @@ Pick **ONE** track based on your interest — both teach the same concepts with 
 
 | Track | Best For | You'll Build |
 |-------|----------|--------------|
-| [📖 **Documentation**](#-documentation-track-exercises-1-3) | Teams needing consistent API docs | Instructions → `/generate-docs` → Doc Analyzer + Writer |
-| [🧪 **Testing**](#-testing-track-exercises-1-3) | Teams improving test coverage | Instructions → `/generate-tests` → Test Analyzer + Generator |
+| [📖 **Docs**](#-documentation-track-exercises-1-3) | Documenting legacy apps | Instructions → `/generate-docs` → Doc Analyzer + Writer |
+| [🧪 **Tests**](#-testing-track-exercises-1-3) | Improving test coverage | Instructions → `/generate-tests` → Test Analyzer + Generator |
 
 > After completing exercises 1-3 in your track, everyone converges for the [Scaling](#-scaling-across-the-enterprise-20-min) section.
 
