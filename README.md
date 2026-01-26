@@ -598,21 +598,37 @@ pdf-skill/
 
 Let's install the **skill-creator** skill — it will help you package your work from Exercises 1-3 into a shareable skill.
 
-### Step 1: Add the Anthropic Skills Marketplace
+### Step 0: Launch Copilot CLI
 
-In your terminal:
+In your terminal, run:
 
 ```bash
-gh copilot plugin marketplace add anthropics/skills
+copilot
+```
+
+> **Codespaces**: If prompted "Would you like to install the GitHub Copilot CLI extension?", press **Y**.
+
+This opens the Copilot CLI interactive interface. All following commands run **inside this TUI**.
+
+### Step 1: Add the Anthropic Skills Marketplace
+
+In the Copilot CLI, type:
+
+```
+/plugin marketplace add anthropics/skills
 ```
 
 ### Step 2: Install the Example Skills Plugin
 
-```bash
-gh copilot plugin install example-skills@anthropic-agent-skills
+```
+/plugin install example-skills@anthropic-agent-skills
 ```
 
+Then type `/exit` to leave the Copilot CLI.
+
 ### Step 3: Find Where It Landed
+
+Back in your regular terminal:
 
 ```bash
 ls ~/.copilot/installed-plugins/anthropic-agent-skills/example-skills/skills/
@@ -620,21 +636,19 @@ ls ~/.copilot/installed-plugins/anthropic-agent-skills/example-skills/skills/
 
 You should see folders including `skill-creator/`.
 
-> 💡 **Notice:** The CLI installed skills into your home directory. VSCode doesn't see this location by default.
+> 💡 **Notice:** The CLI installed skills into `~/.copilot/installed-plugins/...`. VSCode's default skill paths are `~/.copilot/skills`, `.github/skills`, etc. — so we need to add this new location.
 
 ### Step 4: Bridge CLI to VSCode
 
 Add this to your `.vscode/settings.json`:
 
 ```json
-{
-  "github.copilot.chat.skillsFilesLocations": [
-    "${userHome}/.copilot/installed-plugins/anthropic-agent-skills/example-skills/skills"
-  ]
+"chat.agentSkillsLocations": {
+   "~/.copilot/installed-plugins/anthropic-agent-skills/example-skills/skills": true
 }
 ```
 
-> ⚠️ **This is the key step.** You're telling VSCode where to discover CLI-installed skills.
+> ⚠️ **This is the key step.** You're telling VSCode where to discover CLI-installed skills - more precisely, the example-skills plugin you just installed.
 
 ### Step 5: Reload VSCode
 
@@ -669,7 +683,7 @@ In Copilot Chat, ask:
 1. Analyzes your `.github/instructions/`, `.github/prompts/`, `.github/agents/`
 2. Creates `SKILL.md` with proper frontmatter (name, description, globs)
 3. Consolidates the guidance **inline** in the SKILL.md body
-4. Places it in `.copilot/skills/your-skill-name/`
+4. Places it in a skill folder in your repository
 
 ### ✅ Validate
 
@@ -704,13 +718,41 @@ The agent should **discover your skill** based on your intent — no explicit in
 
 ---
 
+## 🎉 You Did It
+
+Remember the **Vibe Coding Cliff** from the start? Copilot generating inconsistent code, ignoring team patterns, using forbidden libraries?
+
+**That's solved now.**
+
+You built a system where:
+
+- **Instructions** enforce standards automatically — no one has to remember
+- **Prompts** capture complex workflows — reusable with `/`
+- **Agents** separate concerns and orchestrate work — one specialized agent hands off to another
+- **Skills** package everything — shareable across your organization and automatically picked by GitHub Copilot when it makes sense
+
+This isn't just better prompting. It's **AI Native Development** — treating AI guidance as engineered artifacts with the same rigor you apply to code.
+
+### What's Next?
+
+| If you want to... | Then... |
+|-------------------|---------|
+| Go deeper on theory | Read the [PROSE Framework](https://danielmeppiel.github.io/awesome-ai-native/docs/concepts/) |
+| Share with your team | Create a skill from your work today |
+| Scale across enterprise | Establish a skills marketplace for your org |
+| Keep experimenting | Try the Challenge sections you skipped |
+
+**The gap between "Copilot demo magic" and "enterprise-ready AI" is no longer a mystery. You just bridged it.**
+
+---
+
 ## 🛟 Troubleshooting
 
 | Issue | Solution |
 |-------|----------|
-| `gh copilot` not found | Run: `gh extension install github/gh-copilot` |
-| Marketplace add fails | Check: `gh auth status` |
-| VSCode doesn't see skills | Verify path in settings matches actual folder |
+| `copilot` command not found | In Codespaces: should auto-prompt to install. Otherwise: `gh extension install github/gh-copilot` |
+| Marketplace add fails | Check: `gh auth status` — ensure you're authenticated |
+| VSCode doesn't see skills | Verify path in settings matches actual folder structure |
 | Still not working | Open a NEW chat window after reload |
 | Skill-creator not helpful | Manual fallback: see [`golden-examples/skills-demo/`](golden-examples/skills-demo/) |
 
@@ -803,7 +845,7 @@ By the end of the lab, you should have:
 | 1 Prompt file | Type `/yourcommand` → it appears and works |
 | 2 Agent files with handoff | Select agent from dropdown → handoff button appears |
 | skill-creator installed | `ls ~/.copilot/installed-plugins/.../skill-creator/` shows SKILL.md |
-| VSCode configured | `.vscode/settings.json` has `skillsFilesLocations` |
+| VSCode configured | `.vscode/settings.json` has `chat.agentSkillsLocations` with CLI path |
 | Your skill created | `.copilot/skills/your-skill/SKILL.md` exists |
 
 ---
