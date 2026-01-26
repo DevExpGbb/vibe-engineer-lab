@@ -32,6 +32,6 @@
             }
         }
     },
-    // Install APM CLI, Copilot CLI, and Python dependencies after container creation
-    "postCreateCommand": "pip install --user apm-cli && gh extension install github/gh-copilot && pip install -r sample-projects/contoso-orders-python/requirements.txt"
+    // Install Copilot CLI extension and Python dependencies after container creation
+    "postCreateCommand": "gh extension install github/gh-copilot --force 2>/dev/null || true && pip install -r sample-projects/contoso-orders-python/requirements.txt"
 }

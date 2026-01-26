@@ -48,7 +48,7 @@ By the end of this lab, you'll have a **working multi-agent pipeline** that gene
 | **Exercise 1** | Create modular instructions | 15 min | Hands-on |
 | **Exercise 2** | Build reusable prompts | 15 min | Hands-on |
 | **Exercise 3** | Design agents with handoffs | 20 min | Hands-on |
-| **Scaling** | Skills demo + APM hands-on | 20 min | Demo + hands-on |
+| **Scaling** | Skills + Copilot CLI hands-on | 20 min | Demo + hands-on |
 | **Wrap-Up** | Q&A + resources | 10 min | Discussion |
 
 > 📖 Docs track and 🧪 Testing track run the **same exercises with different content**, then everyone converges for the Scaling section.
@@ -288,7 +288,7 @@ handoffs:
 #### ✅ Validate Your Work
 
 1. **Open Copilot Chat**
-2. **Select "Doc Analyzer"** from the agent dropdown (@ menu)
+2. **Select "Doc Analyzer"** from the Chat mode dropdown (click the mode selector at the top)
 3. **Ask it to analyze** a file
 4. **Look for the handoff button** — it should appear after analysis!
 5. **Click the button** to hand off to Doc Writer
@@ -521,7 +521,7 @@ handoffs:
 #### ✅ Validate Your Work
 
 1. **Open Copilot Chat**
-2. **Select "Test Analyzer"** from the @ menu
+2. **Select "Test Analyzer"** from the Chat mode dropdown (click the mode selector at the top)
 3. **Analyze a file** — look for thorough output (edge cases, mocking needs)
 4. **Click the handoff button** when it appears
 5. **Verify** the Test Generator creates proper test files
@@ -563,84 +563,156 @@ This demonstrates the PROSE Orchestration principle: *decompose big tasks into s
 
 > **Everyone converges here** — regardless of which track you chose.
 
-*You've built instructions, prompts, and agents. Now let's see how to share them across your entire organization.*
-
-> **Format:** Demos by facilitators + one hands-on APM exercise
-
-### Agent Skills: Composable Capabilities (5 min demo)
-
-Everything you built in Act 1-2 can be **bundled into a Skill** — a package the agent discovers and activates automatically.
-
-**The key difference:** You invoke prompts with `/`. You select agents in the IDE. But skills? **The agent finds them based on your intent.**
-
-#### Skill Structure
-
-```
-unit-testing-skill/
-├── SKILL.md                    # Frontmatter + description (how agent finds it)
-├── instructions/               # Standards that apply
-├── prompts/                    # Reusable commands
-└── references/                 # Context documents
-```
-
-**See the complete examples:**
-
-- Testing skill: [`golden-examples/skills-demo/unit-testing-skill/`](golden-examples/skills-demo/unit-testing-skill/)
-- Documentation skill: [`golden-examples/skills-demo/documentation-skill/`](golden-examples/skills-demo/documentation-skill/)
+*You've built modular VSCode primitives. Now let's learn about **Skills** — a different packaging format for sharing capabilities across teams and tools.*
 
 ---
 
-### Distribution at Scale: APM (12 min — 5 min demo + 7 min hands-on)
+## Two Packaging Models (3 min — facilitator explains)
 
-How do pioneers share their primitives with consumers?
+| VSCode Primitives (Exercises 1-3) | Agent Skills |
+|-----------------------------------|--------------|
+| `.instructions.md`, `.prompt.md`, `.agent.md` | `SKILL.md` + reference files |
+| Modular, separate files | Consolidated in one file |
+| Invoked explicitly (`/command`, menu selection) | **Discovered** by agent based on intent |
+| Lives in `.github/` | Lives in `.copilot/skills/` or installed globally |
 
-#### 🎬 Demo: Watch the Facilitator
+**Key insight:** Skills aren't containers for VSCode primitives. The `SKILL.md` **is** the capability — it contains the guidance inline that agents discover and follow.
+
+### Skill Structure
+
+```
+pdf-skill/
+├── SKILL.md                    # Metadata + instructions (all inline)
+├── reference.md                # Optional: detailed docs the skill references
+├── forms.md                    # Optional: specialized guidance
+└── scripts/                    # Optional: utility scripts
+    ├── fill_fillable_fields.py
+    └── convert_pdf_to_images.py
+```
+
+> 📚 **Standard**: [agentskills.io](https://agentskills.io) — the emerging specification for agent capabilities
+
+---
+
+## Exercise 4: Install a Skill with Copilot CLI (8 min)
+
+Let's install the **skill-creator** skill — it will help you package your work from Exercises 1-3 into a shareable skill.
+
+### Step 1: Add the Anthropic Skills Marketplace
+
+In your terminal:
 
 ```bash
-# Install a skill from a shared registry
-apm install github/awesome-copilot/skills/azure-static-web-apps
-
-# Compile instructions into nested AGENTS.md (progressive disclosure)
-apm compile --verbose
+gh copilot plugin marketplace add anthropics/skills
 ```
 
-**What this does:**
+### Step 2: Install the Example Skills Plugin
 
-- Skills install into `.github/skills/`  
-- Instructions become **nested AGENTS.md files** in each folder
-- The agent sees **scoped context** — API rules in `/api/`, DB rules in `/data/`
+```bash
+gh copilot plugin install example-skills@anthropic-agent-skills
+```
+
+### Step 3: Find Where It Landed
+
+```bash
+ls ~/.copilot/installed-plugins/anthropic-agent-skills/example-skills/skills/
+```
+
+You should see folders including `skill-creator/`.
+
+> 💡 **Notice:** The CLI installed skills into your home directory. VSCode doesn't see this location by default.
+
+### Step 4: Bridge CLI to VSCode
+
+Add this to your `.vscode/settings.json`:
+
+```json
+{
+  "github.copilot.chat.skillsFilesLocations": [
+    "${userHome}/.copilot/installed-plugins/anthropic-agent-skills/example-skills/skills"
+  ]
+}
+```
+
+> ⚠️ **This is the key step.** You're telling VSCode where to discover CLI-installed skills.
+
+### Step 5: Reload VSCode
+
+Press `Cmd+Shift+P` → **Developer: Reload Window**
+
+### ✅ Validate
+
+Open a **new** Copilot Chat window and ask:
+
+> "What skills do you have available?"
+
+The skill-creator should appear.
 
 ---
 
-#### 🛠️ Your Turn: Install a Skill
+## Exercise 5: Create Your Own Skill (6 min)
 
-1. **Install APM CLI** (if not already):
+Now use skill-creator to package YOUR work from Exercises 1-3 into a reusable skill.
 
-   ```bash
-   curl -sSL https://raw.githubusercontent.com/danielmeppiel/apm/main/install.sh | sh
-   ```
+### Your Task
 
-2. **Run compile** on your project:
+In Copilot Chat, ask:
 
-   ```bash
-   apm compile --verbose
-   ```
+**If you followed the 📖 Documentation track:**
+> "Help me create a skill that packages my documentation workflow. I have a documentation-standards.instructions.md, a generate-docs.prompt.md, and doc-analyzer + doc-writer agents in .github/. Bundle these patterns into a skill that other teams can use."
 
-3. **Observe:** Look at the generated `AGENTS.md` files in different folders
+**If you followed the 🧪 Testing track:**
+> "Help me create a skill that packages my testing workflow. I have a testing-standards.instructions.md, a generate-tests.prompt.md, and test-analyzer + test-generator agents in .github/. Bundle these patterns into a skill that other teams can use."
+
+### What the Skill-Creator Does
+
+1. Analyzes your `.github/instructions/`, `.github/prompts/`, `.github/agents/`
+2. Creates `SKILL.md` with proper frontmatter (name, description, globs)
+3. Consolidates the guidance **inline** in the SKILL.md body
+4. Places it in `.copilot/skills/your-skill-name/`
+
+### ✅ Validate
+
+After creation, start a **new** chat and ask:
+
+> "Generate documentation for order_service.py" (or "Generate tests...")
+
+The agent should **discover your skill** based on your intent — no explicit invocation needed.
 
 ---
 
-### The Pioneer/Consumer Model (3 min)
+## The Big Picture (3 min)
 
-Scaling AI-native development across the enterprise:
+### What You Learned Today
+
+| Primitive | How It's Used | Best For |
+|-----------|---------------|----------|
+| `.instructions.md` | Auto-applied by `applyTo` glob | Team standards (always on) |
+| `.prompt.md` | Invoked with `/command` | Reusable tasks |
+| `.agent.md` | Selected from Chat dropdown | Specialized personas |
+| `SKILL.md` | **Discovered** by intent | Shareable capabilities |
+
+### The Pioneer/Consumer Model
 
 | Role | % | What They Do |
 |------|---|--------------|
-| **Pioneers** | 5% | Create primitives, skills, patterns |
-| **Validators** | 20% | Test and refine in real workflows |
-| **Consumers** | 75% | Use curated skills — get benefits without authoring |
+| **Pioneers** | 5% | Create skills from proven patterns |
+| **Validators** | 20% | Test in real workflows |
+| **Consumers** | 75% | Install and benefit — no authoring needed |
 
 > *"Pioneers capture patterns once, everyone benefits forever."*
+
+---
+
+## 🛟 Troubleshooting
+
+| Issue | Solution |
+|-------|----------|
+| `gh copilot` not found | Run: `gh extension install github/gh-copilot` |
+| Marketplace add fails | Check: `gh auth status` |
+| VSCode doesn't see skills | Verify path in settings matches actual folder |
+| Still not working | Open a NEW chat window after reload |
+| Skill-creator not helpful | Manual fallback: see [`golden-examples/skills-demo/`](golden-examples/skills-demo/) |
 
 ---
 
@@ -727,10 +799,12 @@ By the end of the lab, you should have:
 
 | Deliverable | How to Verify |
 |-------------|---------------|
-| 2 Instruction files | Open matching file → Copilot follows your standards |
+| 1+ Instruction files | Open matching file → Copilot follows your standards |
 | 1 Prompt file | Type `/yourcommand` → it appears and works |
-| 2 Agent files with handoff | Select agent → handoff button appears |
-| APM-installed skills | You've installed a community skill and an `apm.yml` file contains your project dependencies |
+| 2 Agent files with handoff | Select agent from dropdown → handoff button appears |
+| skill-creator installed | `ls ~/.copilot/installed-plugins/.../skill-creator/` shows SKILL.md |
+| VSCode configured | `.vscode/settings.json` has `skillsFilesLocations` |
+| Your skill created | `.copilot/skills/your-skill/SKILL.md` exists |
 
 ---
 
